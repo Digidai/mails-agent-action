@@ -1,0 +1,29 @@
+name: 'Setup mails-agent'
+description: 'Install and configure mails-agent for AI agent email in CI/CD workflows'
+branding:
+  icon: 'mail'
+  color: 'blue'
+
+inputs:
+  api-key:
+    description: 'mails-agent API key (from mails claim)'
+    required: true
+  version:
+    description: 'mails-agent version to install (default: latest)'
+    required: false
+    default: 'latest'
+
+runs:
+  using: 'composite'
+  steps:
+    - name: Install mails-agent
+      shell: bash
+      run: npm install -g mails-agent@${{ inputs.version }}
+
+    - name: Configure API key
+      shell: bash
+      run: mails config set api_key ${{ inputs.api-key }}
+
+    - name: Verify setup
+      shell: bash
+      run: mails doctor
