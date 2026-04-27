@@ -18,11 +18,15 @@ runs:
   steps:
     - name: Install mails-agent
       shell: bash
-      run: npm install -g mails-agent@${{ inputs.version }}
+      env:
+        MAILS_AGENT_VERSION: ${{ inputs.version }}
+      run: npm install -g "mails-agent@${MAILS_AGENT_VERSION}"
 
     - name: Configure API key
       shell: bash
-      run: mails config set api_key ${{ inputs.api-key }}
+      env:
+        MAILS_API_KEY: ${{ inputs.api-key }}
+      run: mails config set api_key "$MAILS_API_KEY"
 
     - name: Verify setup
       shell: bash
